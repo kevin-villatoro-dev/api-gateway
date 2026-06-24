@@ -1,0 +1,17 @@
+{
+  "name": "api-gateway-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:gateway\" \"npm run dev:users\" \"npm run dev:products\" \"npm run dev:orders\"",
+    "dev:gateway": "cd gateway && npm run dev",
+    "dev:users": "cd services/users-service && npm run dev",
+    "dev:products": "cd services/products-service && npm run dev",
+    "dev:orders": "cd services/orders-service && npm run dev",
+    "install:all": "npm install && cd gateway && npm install && cd ../services/users-service && npm install && cd ../products-service && npm install && cd ../orders-service && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
