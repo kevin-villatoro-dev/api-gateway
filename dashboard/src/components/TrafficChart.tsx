@@ -13,7 +13,7 @@ export function TrafficChart({ metrics }: TrafficChartProps) {
 
   return (
     <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl p-5">
-      <h3 className="text-lg font-semibold mb-4">Traffic (Last 60s)</h3>
+      <h3 className="text-lg font-semibold mb-4">Tráfico (Últimos 60s)</h3>
       <div className="h-[300px]">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data}>

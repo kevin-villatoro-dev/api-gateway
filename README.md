@@ -145,6 +145,12 @@ curl http://localhost:3000/api/users \
 
 ### Variables de Entorno
 
+Copia `.env.example` a `.env` y ajusta según tu entorno:
+
+```bash
+cp .env.example .env
+```
+
 | Variable | Valor por Defecto | Descripción |
 |----------|---------|-------------|
 | `GATEWAY_PORT` | `3000` | Puerto del gateway |
@@ -156,6 +162,9 @@ curl http://localhost:3000/api/users \
 | `USERS_SERVICE_URL` | `http://localhost:3001` | URL del servicio de usuarios |
 | `PRODUCTS_SERVICE_URL` | `http://localhost:3002` | URL del servicio de productos |
 | `ORDERS_SERVICE_URL` | `http://localhost:3003` | URL del servicio de órdenes |
+| `USERS_PORT` | `3001` | Puerto del servicio de usuarios |
+| `PRODUCTS_PORT` | `3002` | Puerto del servicio de productos |
+| `ORDERS_PORT` | `3003` | Puerto del servicio de órdenes |
 
 ## Características del Dashboard
 
@@ -169,6 +178,8 @@ curl http://localhost:3000/api/users \
 
 ```
 api_gateway/
+├── .env.example              # Variables de entorno (referencia)
+├── .env                      # Variables de entorno (configuración local)
 ├── gateway/                    # Gateway Fastify
 │   ├── src/
 │   │   ├── plugins/           # Auth, RateLimit, Cache, Logger, Metrics

@@ -59,7 +59,7 @@ export async function cachePlugin(fastify: FastifyInstance) {
 
   fastify.delete('/api/cache', async () => {
     cache.clear();
-    return { message: 'Cache cleared' };
+    return { message: 'Caché limpiada' };
   });
 }
 

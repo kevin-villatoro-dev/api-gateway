@@ -66,10 +66,10 @@ await fastify.register(proxyPlugin);
 async function start() {
   try {
     await fastify.listen({ port: config.port, host: config.host });
-    console.log(`🚀 API Gateway running on http://${config.host}:${config.port}`);
-    console.log(`📊 Metrics: http://${config.host}:${config.port}/api/metrics`);
+    console.log(`🚀 API Gateway ejecutándose en http://${config.host}:${config.port}`);
+    console.log(`📊 Métricas: http://${config.host}:${config.port}/api/metrics`);
     console.log(`🔌 WebSocket: ws://${config.host}:${config.port}/ws/metrics`);
-    console.log(`🔑 Auth token: POST http://${config.host}:${config.port}/api/auth/token`);
+    console.log(`🔑 Token de auth: POST http://${config.host}:${config.port}/api/auth/token`);
   } catch (err) {
     fastify.log.error(err);
     process.exit(1);

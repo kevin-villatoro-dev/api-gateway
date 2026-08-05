@@ -28,25 +28,25 @@ fastify.post('/api/orders/simulate-error', async () => {
 
 fastify.get('/api/orders', async (request, reply) => {
   if (shouldFail && Math.random() > 0.5) {
-    return reply.status(500).send({ error: 'Internal server error' });
+    return reply.status(500).send({ error: 'Error interno del servidor' });
   }
   return orders;
 });
 
 fastify.get('/api/orders/:id', async (request, reply) => {
   if (shouldFail && Math.random() > 0.7) {
-    return reply.status(500).send({ error: 'Internal server error' });
+    return reply.status(500).send({ error: 'Error interno del servidor' });
   }
 
   const { id } = request.params as { id: string };
   const order = orders.find((o) => o.id === id);
-  if (!order) return reply.status(404).send({ error: 'Order not found' });
+  if (!order) return reply.status(404).send({ error: 'Orden no encontrada' });
   return order;
 });
 
 fastify.post('/api/orders', async (request, reply) => {
   if (shouldFail && Math.random() > 0.6) {
-    return reply.status(500).send({ error: 'Internal server error' });
+    return reply.status(500).send({ error: 'Error interno del servidor' });
   }
 
   const { userId, productId, quantity, total } = request.body as Omit<Order, 'id' | 'status' | 'createdAt'>;
@@ -66,7 +66,7 @@ fastify.post('/api/orders', async (request, reply) => {
 fastify.put('/api/orders/:id', async (request, reply) => {
   const { id } = request.params as { id: string };
   const index = orders.findIndex((o) => o.id === id);
-  if (index === -1) return reply.status(404).send({ error: 'Order not found' });
+  if (index === -1) return reply.status(404).send({ error: 'Orden no encontrada' });
 
   const updates = request.body as Partial<Order>;
   orders[index] = { ...orders[index], ...updates };
