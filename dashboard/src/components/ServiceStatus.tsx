@@ -41,7 +41,7 @@ export function ServiceStatus() {
     <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl p-5">
       <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
         <Server className="w-5 h-5" />
-        Service Status
+        Estado de Servicios
       </h3>
       <div className="space-y-3">
         {services.map((service) => (
@@ -59,7 +59,7 @@ export function ServiceStatus() {
               ) : (
                 <XCircle className="w-4 h-4 text-red-500" />
               )}
-              <span>{service.status === 'up' ? 'Healthy' : service.status === 'checking' ? 'Checking...' : 'Down'}</span>
+              <span>{service.status === 'up' ? 'Saludable' : service.status === 'checking' ? 'Verificando...' : 'Caído'}</span>
             </div>
           </div>
         ))}

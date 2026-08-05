@@ -52,8 +52,8 @@ export async function rateLimitPlugin(fastify: FastifyInstance) {
     if (store[key].count > max) {
       reply.status(429).send({
         statusCode: 429,
-        error: 'Too Many Requests',
-        message: `Rate limit exceeded, retry in ${resetInSeconds} seconds`,
+        error: 'Demasiadas solicitudes',
+        message: `Límite de tasa excedido, reintentar en ${resetInSeconds} segundos`,
       });
     }
   });

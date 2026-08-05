@@ -36,7 +36,7 @@ export function useMetrics() {
             recentRequests: [...(prev.recentRequests || []).slice(-59), data.requestsPerSecond],
           }));
         } catch {
-          console.error('Failed to parse metrics');
+          console.error('Error al parsear métricas');
         }
       };
 

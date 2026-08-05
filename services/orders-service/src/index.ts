@@ -28,25 +28,25 @@ fastify.post('/api/orders/simulate-error', async () => {
 
 fastify.get('/api/orders', async (request, reply) => {
   if (shouldFail && Math.random() > 0.5) {
-    return reply.status(500).send({ error: 'Internal server error' });
+    return reply.status(500).send({ error: 'Error interno del servidor' });
   }
   return orders;
 });
 
 fastify.get('/api/orders/:id', async (request, reply) => {
   if (shouldFail && Math.random() > 0.7) {
-    return reply.status(500).send({ error: 'Internal server error' });
+    return reply.status(500).send({ error: 'Error interno del servidor' });
   }
 
   const { id } = request.params as { id: string };
   const order = orders.find((o) => o.id === id);
-  if (!order) return reply.status(404).send({ error: 'Order not found' });
+  if (!order) return reply.status(404).send({ error: 'Orden no encontrada' });
   return order;
 });
 
 fastify.post('/api/orders', async (request, reply) => {
   if (shouldFail && Math.random() > 0.6) {
-    return reply.status(500).send({ error: 'Internal server error' });
+    return reply.status(500).send({ error: 'Error interno del servidor' });
   }
 
   const { userId, productId, quantity, total } = request.body as Omit<Order, 'id' | 'status' | 'createdAt'>;
@@ -66,17 +66,20 @@ fastify.post('/api/orders', async (request, reply) => {
 fastify.put('/api/orders/:id', async (request, reply) => {
   const { id } = request.params as { id: string };
   const index = orders.findIndex((o) => o.id === id);
-  if (index === -1) return reply.status(404).send({ error: 'Order not found' });
+  if (index === -1) return reply.status(404).send({ error: 'Orden no encontrada' });
 
   const updates = request.body as Partial<Order>;
   orders[index] = { ...orders[index], ...updates };
   return orders[index];
 });
 
-fastify.listen({ port: 3003, host: '0.0.0.0' }, (err) => {
+const PORT = parseInt(process.env.ORDERS_PORT || '3003');
+const HOST = process.env.HOST || '0.0.0.0';
+
+fastify.listen({ port: PORT, host: HOST }, (err) => {
   if (err) {
     fastify.log.error(err);
     process.exit(1);
   }
-  console.log('🛒 Orders Service running on http://localhost:3003');
+  console.log(`🛒 Orders Service running on http://${HOST}:${PORT}`);
 });

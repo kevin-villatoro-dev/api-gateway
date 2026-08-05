@@ -18,13 +18,13 @@ function App() {
             </div>
             <div>
               <h1 className="text-xl font-bold">API Gateway</h1>
-              <p className="text-sm text-[var(--color-text-muted)]">Real-time Monitoring Dashboard</p>
+              <p className="text-sm text-[var(--color-text-muted)]">Dashboard de Monitoreo en Tiempo Real</p>
             </div>
           </div>
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2 text-sm text-[var(--color-text-muted)]">
               <Activity className="w-4 h-4" />
-              <span>Port 3000</span>
+              <span>Puerto 3000</span>
             </div>
           </div>
         </div>
@@ -45,7 +45,7 @@ function App() {
         <ErrorsByService metrics={metrics} />
 
         <footer className="text-center text-sm text-[var(--color-text-muted)] py-4 border-t border-[var(--color-border)]">
-          API Gateway Dashboard - Built with Fastify + React
+          API Gateway Dashboard - Construido con Fastify + React
         </footer>
       </main>
     </div>

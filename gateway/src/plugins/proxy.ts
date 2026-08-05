@@ -34,7 +34,7 @@ async function proxyPlugin(fastify: FastifyInstance) {
         reply.status(502).send({
           statusCode: 502,
           error: 'Bad Gateway',
-          message: `Service ${service.name} is unavailable`,
+          message: `Servicio ${service.name} no disponible`,
         });
       }
     });

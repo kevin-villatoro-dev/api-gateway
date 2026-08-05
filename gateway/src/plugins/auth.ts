@@ -2,8 +2,8 @@ import type { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
 import fp from 'fastify-plugin';
 
 const API_KEYS = new Map<string, { name: string; rateLimit?: number }>([
-  ['demo-key-123', { name: 'Demo User', rateLimit: 100 }],
-  ['admin-key-456', { name: 'Admin User', rateLimit: 1000 }],
+  ['demo-key-123', { name: 'Usuario Demo', rateLimit: 100 }],
+  ['admin-key-456', { name: 'Usuario Admin', rateLimit: 1000 }],
 ]);
 
 export async function authPlugin(fastify: FastifyInstance) {
@@ -20,8 +20,8 @@ export async function authPlugin(fastify: FastifyInstance) {
       if (!keyData) {
         return reply.status(401).send({
           statusCode: 401,
-          error: 'Unauthorized',
-          message: 'Invalid API key',
+          error: 'No autorizado',
+          message: 'API key inválida',
         });
       }
       (request as any).authUser = { id: apiKey, name: keyData.name, type: 'apikey' };
@@ -31,8 +31,8 @@ export async function authPlugin(fastify: FastifyInstance) {
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
       return reply.status(401).send({
         statusCode: 401,
-        error: 'Unauthorized',
-        message: 'Missing or invalid authorization header',
+        error: 'No autorizado',
+        message: 'Header de autorización faltante o inválido',
       });
     }
 
@@ -43,8 +43,8 @@ export async function authPlugin(fastify: FastifyInstance) {
     } catch {
       return reply.status(401).send({
         statusCode: 401,
-        error: 'Unauthorized',
-        message: 'Invalid or expired token',
+        error: 'No autorizado',
+        message: 'Token inválido o expirado',
       });
     }
   });
@@ -53,19 +53,19 @@ export async function authPlugin(fastify: FastifyInstance) {
     const { username, password } = request.body as { username: string; password: string };
 
     if (username === 'admin' && password === 'admin123') {
-      const token = fastify.jwt.sign({ id: '1', name: 'Admin User' }, { expiresIn: '24h' });
-      return { token, user: { id: '1', name: 'Admin User' } };
+      const token = fastify.jwt.sign({ id: '1', name: 'Usuario Admin' }, { expiresIn: '24h' });
+      return { token, user: { id: '1', name: 'Usuario Admin' } };
     }
 
     if (username === 'user' && password === 'user123') {
-      const token = fastify.jwt.sign({ id: '2', name: 'Regular User' }, { expiresIn: '24h' });
-      return { token, user: { id: '2', name: 'Regular User' } };
+      const token = fastify.jwt.sign({ id: '2', name: 'Usuario Regular' }, { expiresIn: '24h' });
+      return { token, user: { id: '2', name: 'Usuario Regular' } };
     }
 
     return reply.status(401).send({
       statusCode: 401,
-      error: 'Unauthorized',
-      message: 'Invalid credentials',
+      error: 'No autorizado',
+      message: 'Credenciales inválidas',
     });
   });
 }
