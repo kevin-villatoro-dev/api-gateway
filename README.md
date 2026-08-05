@@ -1,8 +1,12 @@
-# API Gateway - Centralized Microservices Orchestration
+# API Gateway - Orquestación Centralizada de Microservicios
 
-A centralized API Gateway built with Fastify + TypeScript for orchestrating multiple microservices with a real-time monitoring dashboard.
+Un API Gateway centralizado construido con Fastify + TypeScript para orquestar múltiples microservicios con un dashboard de monitoreo en tiempo real.
 
-## Architecture
+## Dashboard
+
+![Dashboard de Monitoreo](docs/dashboard.png)
+
+## Arquitectura
 
 ```
 ┌─────────────────────────────────────────────────────┐
@@ -30,165 +34,188 @@ A centralized API Gateway built with Fastify + TypeScript for orchestrating mult
 └───────────┘  └───────────┘  └───────────┘
 ```
 
-## Features
+## Características
 
-- **Reverse Proxy**: Routes requests to appropriate microservices
-- **Rate Limiting**: Configurable rate limiting per client (IP or API key)
-- **JWT Authentication**: Token-based auth with API key support
-- **Response Caching**: In-memory caching with configurable TTL
-- **Real-time Metrics**: WebSocket-based metrics streaming
-- **Error Tracking**: Per-service error counting
-- **Service Health Checks**: Automatic health monitoring
+- **Proxy Inverso**: Enruta las solicitudes a los microservicios correspondientes
+- **Limitación de Tasa**: Limitación configurable por cliente (IP o API key)
+- **Autenticación JWT**: Autenticación basada en tokens con soporte para API key
+- **Caché de Respuestas**: Caché en memoria con TTL configurable
+- **Métricas en Tiempo Real**: Streaming de métricas vía WebSocket
+- **Seguimiento de Errores**: Conteo de errores por servicio
+- **Verificación de Salud**: Monitoreo automático de salud de servicios
 
-## Quick Start
+## Inicio Rápido
 
-### Prerequisites
+### Prerrequisitos
 
-- Node.js 18+ (recommended: 20+)
+- Node.js 18+ (recomendado: 20+)
 - npm 9+
 
-### Installation
+### Instalación
 
 ```bash
-# Install all dependencies
+# Instalar todas las dependencias
 npm run install:all
 ```
 
-### Running the Services
+### Ejecutar los Servicios
 
 ```bash
-# Start all services (gateway + microservices)
+# Iniciar todos los servicios (gateway + microservicios)
 npm run dev
 ```
 
-This will start:
+Esto iniciará:
 - **API Gateway**: http://localhost:3000
-- **Users Service**: http://localhost:3001
-- **Products Service**: http://localhost:3002
-- **Orders Service**: http://localhost:3003
+- **Servicio de Usuarios**: http://localhost:3001
+- **Servicio de Productos**: http://localhost:3002
+- **Servicio de Órdenes**: http://localhost:3003
 
-### Running the Dashboard
+### Ejecutar el Dashboard
 
-In a separate terminal:
+En una terminal separada:
 
 ```bash
 cd dashboard
 npm run dev
 ```
 
-Dashboard will be available at: http://localhost:5173
+El dashboard estará disponible en: http://localhost:5173
 
-## API Endpoints
+## Endpoints de la API
 
-### Gateway Endpoints
+### Health Check
 
-| Method | Endpoint | Description |
+![API Health Check](docs/api-health.png)
+
+### Métricas
+
+![API Metrics](docs/api-metrics.png)
+
+### Endpoints del Gateway
+
+| Método | Endpoint | Descripción |
 |--------|----------|-------------|
-| GET | `/api/health` | Gateway health check |
-| GET | `/api/metrics` | Current metrics snapshot |
-| GET | `/api/config` | Gateway configuration |
-| POST | `/api/auth/token` | Get JWT token |
-| DELETE | `/api/cache` | Clear response cache |
-| WS | `/ws/metrics` | Real-time metrics stream |
+| GET | `/api/health` | Verificación de salud del gateway |
+| GET | `/api/metrics` | Captura de métricas actuales |
+| GET | `/api/config` | Configuración del gateway |
+| POST | `/api/auth/token` | Obtener token JWT |
+| DELETE | `/api/cache` | Limpiar caché de respuestas |
+| WS | `/ws/metrics` | Streaming de métricas en tiempo real |
 
-### Authentication
+### Autenticación
 
-#### Get JWT Token
+#### Obtener Token JWT
 ```bash
 curl -X POST http://localhost:3000/api/auth/token \
   -H "Content-Type: application/json" \
   -d '{"username": "admin", "password": "admin123"}'
 ```
 
-#### Using JWT Token
+#### Usar Token JWT
 ```bash
 curl http://localhost:3000/api/users \
   -H "Authorization: Bearer <token>"
 ```
 
-#### Using API Key
+#### Usar API Key
 ```bash
 curl http://localhost:3000/api/users \
   -H "X-API-Key: demo-key-123"
 ```
 
-### Microservice Endpoints
+### Endpoints de los Microservicios
 
-#### Users Service
-| Method | Endpoint | Description |
+#### Servicio de Usuarios
+| Método | Endpoint | Descripción |
 |--------|----------|-------------|
-| GET | `/api/users` | List all users |
-| GET | `/api/users/:id` | Get user by ID |
-| POST | `/api/users` | Create user |
-| PUT | `/api/users/:id` | Update user |
-| DELETE | `/api/users/:id` | Delete user |
+| GET | `/api/users` | Listar todos los usuarios |
+| GET | `/api/users/:id` | Obtener usuario por ID |
+| POST | `/api/users` | Crear usuario |
+| PUT | `/api/users/:id` | Actualizar usuario |
+| DELETE | `/api/users/:id` | Eliminar usuario |
 
-#### Products Service
-| Method | Endpoint | Description |
+#### Servicio de Productos
+| Método | Endpoint | Descripción |
 |--------|----------|-------------|
-| GET | `/api/products` | List all products |
-| GET | `/api/products/:id` | Get product by ID |
-| POST | `/api/products` | Create product |
-| PUT | `/api/products/:id` | Update product |
-| DELETE | `/api/products/:id` | Delete product |
+| GET | `/api/products` | Listar todos los productos |
+| GET | `/api/products/:id` | Obtener producto por ID |
+| POST | `/api/products` | Crear producto |
+| PUT | `/api/products/:id` | Actualizar producto |
+| DELETE | `/api/products/:id` | Eliminar producto |
 
-#### Orders Service
-| Method | Endpoint | Description |
+#### Servicio de Órdenes
+| Método | Endpoint | Descripción |
 |--------|----------|-------------|
-| GET | `/api/orders` | List all orders |
-| GET | `/api/orders/:id` | Get order by ID |
-| POST | `/api/orders` | Create order |
-| PUT | `/api/orders/:id` | Update order |
-| POST | `/api/orders/simulate-error` | Toggle error simulation |
+| GET | `/api/orders` | Listar todas las órdenes |
+| GET | `/api/orders/:id` | Obtener orden por ID |
+| POST | `/api/orders` | Crear orden |
+| PUT | `/api/orders/:id` | Actualizar orden |
+| POST | `/api/orders/simulate-error` | Alternar simulación de error |
 
-## Configuration
+## Configuración
 
-### Environment Variables
+### Variables de Entorno
 
-| Variable | Default | Description |
+Copia `.env.example` a `.env` y ajusta según tu entorno:
+
+```bash
+cp .env.example .env
+```
+
+| Variable | Valor por Defecto | Descripción |
 |----------|---------|-------------|
-| `GATEWAY_PORT` | `3000` | Gateway port |
-| `GATEWAY_HOST` | `0.0.0.0` | Gateway host |
-| `JWT_SECRET` | `gateway-secret-key-change-in-production` | JWT secret |
-| `RATE_LIMIT_MAX` | `100` | Max requests per window |
-| `RATE_LIMIT_WINDOW` | `1 minute` | Rate limit window |
-| `CACHE_TTL` | `10` | Cache TTL in seconds |
-| `USERS_SERVICE_URL` | `http://localhost:3001` | Users service URL |
-| `PRODUCTS_SERVICE_URL` | `http://localhost:3002` | Products service URL |
-| `ORDERS_SERVICE_URL` | `http://localhost:3003` | Orders service URL |
+| `GATEWAY_PORT` | `3000` | Puerto del gateway |
+| `GATEWAY_HOST` | `0.0.0.0` | Host del gateway |
+| `JWT_SECRET` | `gateway-secret-key-change-in-production` | Secreto JWT |
+| `RATE_LIMIT_MAX` | `100` | Máximo de solicitudes por ventana |
+| `RATE_LIMIT_WINDOW` | `1 minute` | Ventana de limitación de tasa |
+| `CACHE_TTL` | `10` | TTL de la caché en segundos |
+| `USERS_SERVICE_URL` | `http://localhost:3001` | URL del servicio de usuarios |
+| `PRODUCTS_SERVICE_URL` | `http://localhost:3002` | URL del servicio de productos |
+| `ORDERS_SERVICE_URL` | `http://localhost:3003` | URL del servicio de órdenes |
+| `USERS_PORT` | `3001` | Puerto del servicio de usuarios |
+| `PRODUCTS_PORT` | `3002` | Puerto del servicio de productos |
+| `ORDERS_PORT` | `3003` | Puerto del servicio de órdenes |
 
-## Dashboard Features
+## Características del Dashboard
 
-- **Real-time Metrics**: Requests/second, total requests, active connections
-- **Traffic Chart**: Live visualization of request rate over 60 seconds
-- **Error Tracking**: Per-service error counts with bar chart
-- **Service Status**: Health indicators for all microservices
-- **Auto-reconnection**: WebSocket auto-reconnect on disconnect
+- **Métricas en Tiempo Real**: Solicitudes/segundo, total de solicitudes, conexiones activas
+- **Gráfico de Tráfico**: Visualización en vivo de la tasa de solicitudes en 60 segundos
+- **Seguimiento de Errores**: Conteo de errores por servicio con gráfico de barras
+- **Estado de Servicios**: Indicadores de salud para todos los microservicios
+- **Reconexión Automática**: Reconexión automática del WebSocket al desconectarse
 
-## Project Structure
+## Estructura del Proyecto
 
 ```
 api_gateway/
-├── gateway/                    # Fastify Gateway
+├── .env.example              # Variables de entorno (referencia)
+├── .env                      # Variables de entorno (configuración local)
+├── docs/                     # Capturas y documentación
+│   ├── dashboard.png
+│   ├── api-health.png
+│   └── api-metrics.png
+├── gateway/                    # Gateway Fastify
 │   ├── src/
 │   │   ├── plugins/           # Auth, RateLimit, Cache, Logger, Metrics
-│   │   ├── routes/            # Route definitions
-│   │   ├── config/            # Centralized configuration
-│   │   └── index.ts           # Entry point
+│   │   ├── routes/            # Definición de rutas
+│   │   ├── config/            # Configuración centralizada
+│   │   └── index.ts           # Punto de entrada
 │   └── package.json
-├── dashboard/                  # React Dashboard
+├── dashboard/                  # Dashboard React
 │   ├── src/
-│   │   ├── components/        # UI components
-│   │   ├── hooks/             # Custom hooks
-│   │   └── lib/               # Utilities
+│   │   ├── components/        # Componentes de UI
+│   │   ├── hooks/             # Hooks personalizados
+│   │   └── lib/               # Utilidades
 │   └── package.json
-├── services/                   # Microservices
+├── services/                   # Microservicios
 │   ├── users-service/
 │   ├── products-service/
 │   └── orders-service/
-└── package.json                # Root package.json
+└── package.json                # package.json raíz
 ```
 
-## License
+## Licencia
 
 MIT

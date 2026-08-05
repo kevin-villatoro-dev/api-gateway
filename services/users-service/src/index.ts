@@ -10,9 +10,9 @@ interface User {
 }
 
 const users: User[] = [
-  { id: '1', name: 'John Doe', email: 'john@example.com', role: 'admin' },
-  { id: '2', name: 'Jane Smith', email: 'jane@example.com', role: 'user' },
-  { id: '3', name: 'Bob Johnson', email: 'bob@example.com', role: 'user' },
+  { id: '1', name: 'Juan García', email: 'juan@ejemplo.com', role: 'admin' },
+  { id: '2', name: 'María López', email: 'maria@ejemplo.com', role: 'user' },
+  { id: '3', name: 'Carlos Martínez', email: 'carlos@ejemplo.com', role: 'user' },
 ];
 
 fastify.get('/health', async () => ({ status: 'healthy', service: 'users' }));
@@ -22,7 +22,7 @@ fastify.get('/api/users', async () => users);
 fastify.get('/api/users/:id', async (request, reply) => {
   const { id } = request.params as { id: string };
   const user = users.find((u) => u.id === id);
-  if (!user) return reply.status(404).send({ error: 'User not found' });
+  if (!user) return reply.status(404).send({ error: 'Usuario no encontrado' });
   return user;
 });
 
@@ -41,7 +41,7 @@ fastify.post('/api/users', async (request, reply) => {
 fastify.put('/api/users/:id', async (request, reply) => {
   const { id } = request.params as { id: string };
   const index = users.findIndex((u) => u.id === id);
-  if (index === -1) return reply.status(404).send({ error: 'User not found' });
+  if (index === -1) return reply.status(404).send({ error: 'Usuario no encontrado' });
 
   const updates = request.body as Partial<User>;
   users[index] = { ...users[index], ...updates };
@@ -51,16 +51,19 @@ fastify.put('/api/users/:id', async (request, reply) => {
 fastify.delete('/api/users/:id', async (request, reply) => {
   const { id } = request.params as { id: string };
   const index = users.findIndex((u) => u.id === id);
-  if (index === -1) return reply.status(404).send({ error: 'User not found' });
+  if (index === -1) return reply.status(404).send({ error: 'Usuario no encontrado' });
 
   users.splice(index, 1);
-  return { message: 'User deleted' };
+  return { message: 'Usuario eliminado' };
 });
 
-fastify.listen({ port: 3001, host: '0.0.0.0' }, (err) => {
+const PORT = parseInt(process.env.USERS_PORT || '3001');
+const HOST = process.env.HOST || '0.0.0.0';
+
+fastify.listen({ port: PORT, host: HOST }, (err) => {
   if (err) {
     fastify.log.error(err);
     process.exit(1);
   }
-  console.log('👤 Users Service running on http://localhost:3001');
+  console.log(`👤 Users Service running on http://${HOST}:${PORT}`);
 });

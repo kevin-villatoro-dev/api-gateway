@@ -1,5 +1,49 @@
+# Dependencies
 node_modules/
+
+# Build outputs
 dist/
+build/
+
+# Environment
 .env
+.env.local
+.env.backup
+.env.production
+
+# TypeScript incremental builds
+*.tsbuildinfo
+
+# Turbo
+.turbo/
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Logs
 *.log
+.pnpm-debug.log*
+
+# ESLint cache
+.eslintcache
+
+# Laravel (apps/admin/)
+vendor/
+storage/
+bootstrap/cache/
+.phpunit.result.cache
+
+# Docker overrides
+docker-compose.override.yml
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
 .DS_Store
+Thumbs.db

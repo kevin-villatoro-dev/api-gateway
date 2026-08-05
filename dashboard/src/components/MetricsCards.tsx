@@ -12,28 +12,28 @@ export function MetricsCards({ metrics, connected }: MetricsCardsProps) {
 
   const cards = [
     {
-      title: 'Requests/s',
+      title: 'Solicitudes/s',
       value: metrics.requestsPerSecond,
       icon: Activity,
       color: 'text-blue-500',
       bgColor: 'bg-blue-500/10',
     },
     {
-      title: 'Total Requests',
+      title: 'Total Solicitudes',
       value: metrics.totalRequests.toLocaleString(),
       icon: Zap,
       color: 'text-purple-500',
       bgColor: 'bg-purple-500/10',
     },
     {
-      title: 'Active Connections',
+      title: 'Conexiones Activas',
       value: metrics.activeConnections,
       icon: Wifi,
       color: 'text-green-500',
       bgColor: 'bg-green-500/10',
     },
     {
-      title: 'Errors',
+      title: 'Errores',
       value: totalErrors,
       icon: AlertTriangle,
       color: 'text-red-500',
@@ -64,7 +64,7 @@ export function MetricsCards({ metrics, connected }: MetricsCardsProps) {
             connected ? 'bg-green-500 animate-pulse' : 'bg-red-500'
           )}
         />
-        {connected ? 'Connected to Gateway' : 'Disconnected - Reconnecting...'}
+        {connected ? 'Conectado al Gateway' : 'Desconectado - Reconectando...'}
       </div>
     </div>
   );
