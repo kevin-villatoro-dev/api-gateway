@@ -2,6 +2,10 @@
 
 Un API Gateway centralizado construido con Fastify + TypeScript para orquestar múltiples microservicios con un dashboard de monitoreo en tiempo real.
 
+## Dashboard
+
+![Dashboard de Monitoreo](docs/dashboard.png)
+
 ## Arquitectura
 
 ```
@@ -79,6 +83,14 @@ npm run dev
 El dashboard estará disponible en: http://localhost:5173
 
 ## Endpoints de la API
+
+### Health Check
+
+![API Health Check](docs/api-health.png)
+
+### Métricas
+
+![API Metrics](docs/api-metrics.png)
 
 ### Endpoints del Gateway
 
@@ -180,6 +192,10 @@ cp .env.example .env
 api_gateway/
 ├── .env.example              # Variables de entorno (referencia)
 ├── .env                      # Variables de entorno (configuración local)
+├── docs/                     # Capturas y documentación
+│   ├── dashboard.png
+│   ├── api-health.png
+│   └── api-metrics.png
 ├── gateway/                    # Gateway Fastify
 │   ├── src/
 │   │   ├── plugins/           # Auth, RateLimit, Cache, Logger, Metrics
