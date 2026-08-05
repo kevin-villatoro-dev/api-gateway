@@ -60,10 +60,13 @@ fastify.delete('/api/products/:id', async (request, reply) => {
   return { message: 'Product deleted' };
 });
 
-fastify.listen({ port: 3002, host: '0.0.0.0' }, (err) => {
+const PORT = parseInt(process.env.PRODUCTS_PORT || '3002');
+const HOST = process.env.HOST || '0.0.0.0';
+
+fastify.listen({ port: PORT, host: HOST }, (err) => {
   if (err) {
     fastify.log.error(err);
     process.exit(1);
   }
-  console.log('📦 Products Service running on http://localhost:3002');
+  console.log(`📦 Products Service running on http://${HOST}:${PORT}`);
 });

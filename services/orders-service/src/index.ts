@@ -73,10 +73,13 @@ fastify.put('/api/orders/:id', async (request, reply) => {
   return orders[index];
 });
 
-fastify.listen({ port: 3003, host: '0.0.0.0' }, (err) => {
+const PORT = parseInt(process.env.ORDERS_PORT || '3003');
+const HOST = process.env.HOST || '0.0.0.0';
+
+fastify.listen({ port: PORT, host: HOST }, (err) => {
   if (err) {
     fastify.log.error(err);
     process.exit(1);
   }
-  console.log('🛒 Orders Service running on http://localhost:3003');
+  console.log(`🛒 Orders Service running on http://${HOST}:${PORT}`);
 });

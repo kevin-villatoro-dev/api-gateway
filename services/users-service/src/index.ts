@@ -57,10 +57,13 @@ fastify.delete('/api/users/:id', async (request, reply) => {
   return { message: 'User deleted' };
 });
 
-fastify.listen({ port: 3001, host: '0.0.0.0' }, (err) => {
+const PORT = parseInt(process.env.USERS_PORT || '3001');
+const HOST = process.env.HOST || '0.0.0.0';
+
+fastify.listen({ port: PORT, host: HOST }, (err) => {
   if (err) {
     fastify.log.error(err);
     process.exit(1);
   }
-  console.log('👤 Users Service running on http://localhost:3001');
+  console.log(`👤 Users Service running on http://${HOST}:${PORT}`);
 });
